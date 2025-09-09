@@ -1,0 +1,22 @@
+<h1>Lista de Pessoas</h1>
+<button routerLink="/pessoas/novo">Nova Pessoa</button>
+
+<table *ngIf="!loading">
+  <thead>
+    <tr><th>ID</th><th>Nome</th><th>Email</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of pessoas">
+      <td>{{p.id}}</td>
+      <td>{{p.nome}}</td>
+      <td>{{p.email}}</td>
+      <td>
+        <button (click)="detalhar(p)">Detalhar</button>
+        <button (click)="editar(p)">Editar</button>
+        <button (click)="excluir(p)">Excluir</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="loading">Carregando…</div>
